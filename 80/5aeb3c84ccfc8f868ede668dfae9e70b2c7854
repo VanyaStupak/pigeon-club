@@ -1,0 +1,41 @@
+.dockerignore
+  s_0411d2739a5d14::t_851c3c4b2e1318 1-6
+requirements.txt
+  s_0411d2739a5d14::t_0c7aff87bce945 1-8
+app/schemas.py
+  s_0411d2739a5d14::t_895eb9f3ed0b82 1-116
+app/schema.sql
+  s_0411d2739a5d14::t_7339c5bc649fb3 1-34
+app/storage.py
+  s_0411d2739a5d14::t_4655427df701f3 1-128
+app/main.py
+  s_0411d2739a5d14::t_4e4bac1a100572 1-73
+Dockerfile
+  s_0411d2739a5d14::t_b82358127bdad7 1-15
+docker-compose.yml
+  s_0411d2739a5d14::t_f49321eb2448c3 1-34
+tests/conftest.py
+  s_0411d2739a5d14::t_cbf9f74336d1c3 1-46
+Makefile
+  s_0411d2739a5d14::t_8ff9ecc4d031cf 1-13
+tests/test_api.py
+  s_0411d2739a5d14::t_489bc7c4dce9b2 1-96
+docs/ai-log.md
+  s_0411d2739a5d14::t_60bfa5f63e607a 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "805aeb3c84ccfc8f868ede668dfae9e70b2c7854",
+  "prompts": {},
+  "sessions": {
+    "s_0411d2739a5d14": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1c1b20b6-c088-44aa-8f8d-373c982e66af",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vanya <stupakvana2@gmail.com>"
+    }
+  }
+}
