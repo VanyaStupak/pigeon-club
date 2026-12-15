@@ -54,6 +54,22 @@ def verify(client: httpx.Client, scenario: RaceScenario) -> bool:
     return False
 
 
+def verify_integrity(client: httpx.Client, club: Club) -> bool:
+    """Мухляр цього запуску має бути «підозрілим», чесні таймери — ні."""
+    ours = {t.timer_id: t.cheater for t in club.timers.values()}
+    report = {r["timer_id"]: r for r in client.get("/timers/integrity").json() if r["timer_id"] in ours}
+    ok = True
+    for timer_id, cheater in sorted(ours.items()):
+        verdict = report.get(timer_id, {}).get("verdict", "ok")
+        if cheater != (verdict == "suspicious"):
+            ok = False
+            log.error("✘ %s: мухляр=%s, а звіт каже %s", timer_id, cheater, verdict)
+    if ok:
+        caught = [t for t, c in ours.items() if c]
+        log.info("✔ звіт про мухлювання: підозрілі %s, чесних не звинувачено", caught or "—")
+    return ok
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--once", action="store_true", help="одні перегони, потім вийти")
@@ -87,6 +103,7 @@ def main() -> int:
                 log.info("   %s", note)
             send(client, schedule, realtime=not args.fast)
             ok = verify(client, scenario) and ok
+            ok = verify_integrity(client, club) and ok
             time.sleep(pause)
     return 0 if ok else 1
 

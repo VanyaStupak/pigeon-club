@@ -112,5 +112,21 @@ class ResultRow(BaseModel):
     speed_m_per_min: float
 
 
+class FindingOut(BaseModel):
+    code: str
+    severity: Literal["suspicious", "warning"]
+    message: str
+    seq: int | None
+
+
+class TimerIntegrityOut(BaseModel):
+    timer_id: str
+    verdict: Literal["suspicious", "warning", "ok"]
+    findings: list[FindingOut]
+    events: int
+    outages: int
+    clock_checks: int
+
+
 class Accepted(BaseModel):
     status: Literal["accepted", "duplicate", "conflict"]

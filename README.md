@@ -13,6 +13,7 @@ docker compose up --build
 
 - API та документація: http://localhost:8000/docs
 - Результати: `GET http://localhost:8000/races/{race_id}/results`
+- Хто мухлює з часом: `GET http://localhost:8000/timers/integrity`
 
 Симулятор таймерів стартує разом із застосунком і проводить перегони кожні ~45 с.
 Після кожних він сам звіряє відповідь застосунку з еталоном:

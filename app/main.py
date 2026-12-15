@@ -6,14 +6,16 @@ import logging
 import os
 from collections.abc import Iterator
 from contextlib import asynccontextmanager
+from dataclasses import asdict
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from psycopg import Connection
 from psycopg_pool import ConnectionPool
 
 from app import storage
+from app.domain.integrity import analyze_all
 from app.domain.results import compute_results
-from app.schemas import Accepted, Event, ResultRow
+from app.schemas import Accepted, Event, ResultRow, TimerIntegrityOut
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -64,6 +66,15 @@ def create_app(database_url: str | None = None) -> FastAPI:
             ResultRow(ring=f.ring, speed_m_per_min=float(f.speed_m_per_min))
             for f in results.finishers
         ]
+
+    @app.get(
+        "/timers/integrity",
+        response_model=list[TimerIntegrityOut],
+        summary="Хто мухлює з часом: звіт по кожному таймеру (ADR-0004)",
+    )
+    def get_integrity(conn: Connection = Depends(get_conn)) -> list[TimerIntegrityOut]:
+        reports = analyze_all(storage.load_all_timer_events(conn), storage.list_races(conn))
+        return [TimerIntegrityOut.model_validate(asdict(r)) for r in reports]
 
     @app.get("/health", include_in_schema=False)
     def health(conn: Connection = Depends(get_conn)) -> dict:

@@ -86,6 +86,19 @@ def test_unknown_race_is_404_and_race_without_finishers_is_empty(client):
     assert client.get("/races/R1/results").json() == []
 
 
+def test_integrity_report(client):
+    post(client, RACE)
+    post(client, {"type": "arrival", "timer_id": "T1", "seq": 1, "race_id": "R1",
+                  "ring": "UA-26-0001", "clock": "2026-06-01T07:57:00Z"})
+    post(client, {"type": "clock_check", "timer_id": "T1", "seq": 2,
+                  "clock": "2026-06-01T08:57:00Z", "true_time": "2026-06-01T09:00:00Z"})
+    post(client, {"type": "arrival", "timer_id": "T2", "seq": 1, "race_id": "R1",
+                  "ring": "UA-26-0002", "clock": "2026-06-01T08:00:00Z"})
+    report = client.get("/timers/integrity").json()
+    assert [(r["timer_id"], r["verdict"]) for r in report] == [("T1", "suspicious"), ("T2", "ok")]
+    assert report[0]["findings"][0]["code"] == "wrong_clock_before_outage"
+
+
 def test_speed_keeps_two_decimals(client):
     post(client, {**RACE, "distances_m": {"L1": 100000, "L2": 1}})
     post(client, {"type": "arrival", "timer_id": "T1", "seq": 1, "race_id": "R1",
