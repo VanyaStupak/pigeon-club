@@ -52,7 +52,9 @@ class ArrivalEvent(BaseModel):
     type: Literal["arrival"]
     timer_id: Id
     seq: int
-    race_id: Id
+    # За протоколом є завжди; якщо таймер не надішле — приймаємо, але жодним перегонам
+    # такий захід не належить (A15). Відхилення (4xx) змусило б відправника повторювати.
+    race_id: Id | None = None
     ring: Id
     clock: UtcDatetime
 

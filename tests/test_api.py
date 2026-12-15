@@ -75,6 +75,18 @@ def test_equivalent_time_formats_are_duplicates(client):
     assert post(client, {**ev, "clock": "2026-06-01T11:00:00+03:00"}) == "duplicate"
 
 
+def test_arrival_without_race_id_is_accepted_but_not_counted(client):
+    """A15: такий захід не можна віднести до перегонів, але відхиляти його не варто."""
+    post(client, RACE)
+    base = {"type": "arrival", "timer_id": "T1", "ring": "UA-26-0001", "clock": "2026-06-01T07:00:00Z"}
+    assert post(client, {**base, "seq": 1}) == "accepted"
+    assert post(client, {**base, "seq": 2, "race_id": None}) == "accepted"
+    post(client, {**base, "seq": 3, "race_id": "R1", "clock": "2026-06-01T08:00:00Z"})
+    assert client.get("/races/R1/results").json() == [
+        {"ring": "UA-26-0001", "speed_m_per_min": 1000.0}
+    ]
+
+
 def test_invalid_event_is_rejected(client):
     assert client.post("/events", json={"type": "arrival", "timer_id": "T1"}).status_code == 422
     assert client.post("/events", json={"type": "unknown"}).status_code == 422

@@ -35,11 +35,14 @@ docker compose up --build          # застосунок + Postgres + симу�
 
 ## Перевірка
 
-```bash
-make test       # 67 тестів у контейнері (unit + API на справжньому Postgres + симулятор)
-make verify     # з нуля в ізольованому проєкті: тести, e2e з симулятором, down/up
-PLATFORM=linux/amd64 scripts/verify.sh   # те саме на amd64 (на Apple Silicon — емуляція)
-```
+Потрібен лише Docker (з `make` — коротше, без нього — команда праворуч):
+
+| Що | З `make` | Без `make` |
+|---|---|---|
+| Усі тести в контейнері (unit + API на справжньому Postgres + симулятор) | `make test` | `docker compose run --rm --build app pytest -q` |
+| Перевірка з нуля: тести, e2e з симулятором, down/up | `make verify` | `bash scripts/verify.sh` |
+| Те саме на amd64 (на Apple Silicon — емуляція) | `PLATFORM=linux/amd64 make verify` | `PLATFORM=linux/amd64 bash scripts/verify.sh` |
+| Одні перегони симулятора проти запущеного застосунку, exit 1 при розбіжності | — | `docker compose run --rm simulator python -m simulator --once --fast` |
 
 `make verify` — це скрипт, яким ми перевіряли репозиторій перед здачею, з чистого клону
 на arm64 і amd64. Він не чіпає дані основного `docker compose`: окремий проєкт, порт 18000.
