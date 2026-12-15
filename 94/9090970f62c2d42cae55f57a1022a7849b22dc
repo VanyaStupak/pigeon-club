@@ -1,0 +1,36 @@
+docs/assumptions.md
+  s_0411d2739a5d14::t_aecb12124213a3 23-31
+tests/test_results.py
+  s_0411d2739a5d14::t_5dd01715ac84ae 80,82
+  s_0411d2739a5d14::t_9af799bf6e7161 1-79,81,83-185
+tests/factories.py
+  s_0411d2739a5d14::t_da2580e922dcae 1-49
+docs/ai-log.md
+  s_0411d2739a5d14::t_b7d8da2b257948 20
+app/domain/results.py
+  s_0411d2739a5d14::t_74f11524cd7313 1-99
+app/domain/rings.py
+  s_0411d2739a5d14::t_1c03b1eef183f4 1-35
+pyproject.toml
+  s_0411d2739a5d14::t_a62e8ebc2fe160 1-8
+app/domain/clock.py
+  s_0411d2739a5d14::t_6a8794c741a60b 1-90
+app/domain/models.py
+  s_0411d2739a5d14::t_0e6e52824b1808 1-81
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "949090970f62c2d42cae55f57a1022a7849b22dc",
+  "prompts": {},
+  "sessions": {
+    "s_0411d2739a5d14": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1c1b20b6-c088-44aa-8f8d-373c982e66af",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Vanya <stupakvana2@gmail.com>"
+    }
+  }
+}
