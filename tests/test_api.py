@@ -99,6 +99,27 @@ def test_integrity_report(client):
     assert report[0]["findings"][0]["code"] == "wrong_clock_before_outage"
 
 
+def test_race_list_details_and_page(client):
+    post(client, RACE)
+    post(client, {"type": "arrival", "timer_id": "T1", "seq": 1, "race_id": "R1",
+                  "ring": "UA-26-0001", "clock": "2026-06-01T08:00:00Z"})
+    post(client, {"type": "power_on", "timer_id": "T2", "seq": 1, "clock": "2000-01-01T00:00:00Z"})
+    post(client, {"type": "arrival", "timer_id": "T2", "seq": 2, "race_id": "R1",
+                  "ring": "UA-26-0002", "clock": "2000-01-01T01:00:00Z"})
+
+    assert client.get("/races").json() == [
+        {"race_id": "R1", "release_at": "2026-06-01T06:00:00Z", "entries": 2}
+    ]
+    d = client.get("/races/R1").json()
+    assert d["finishers"][0] | {"distance_m": None} == {
+        "place": 1, "ring": "UA-26-0001", "loft_id": "L1", "distance_m": None,
+        "arrived_at": "2026-06-01T08:00:00Z", "flight_seconds": 7200, "speed_m_per_min": 1000.0,
+    }
+    assert d["pending"] == ["UA-26-0002"]  # T2 ще не звірили
+    assert client.get("/races/NOPE").status_code == 404
+    assert "Клуб поштових голубів" in client.get("/").text
+
+
 def test_speed_keeps_two_decimals(client):
     post(client, {**RACE, "distances_m": {"L1": 100000, "L2": 1}})
     post(client, {"type": "arrival", "timer_id": "T1", "seq": 1, "race_id": "R1",

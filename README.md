@@ -11,6 +11,8 @@
 docker compose up --build
 ```
 
+- **Сторінка клубу: http://localhost:8000/** — перегони з місцями, часом польоту і птахами, що
+  чекають звірки годинника; вкладка «Хто мухлює з часом». Оновлюється сама кожні 5 с.
 - API та документація: http://localhost:8000/docs
 - Результати: `GET http://localhost:8000/races/{race_id}/results`
 - Хто мухлює з часом: `GET http://localhost:8000/timers/integrity`

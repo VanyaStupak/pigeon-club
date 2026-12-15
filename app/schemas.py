@@ -130,3 +130,24 @@ class TimerIntegrityOut(BaseModel):
 
 class Accepted(BaseModel):
     status: Literal["accepted", "duplicate", "conflict"]
+
+
+class RaceSummary(BaseModel):
+    race_id: str
+    release_at: datetime
+    entries: int
+
+
+class FinisherOut(BaseModel):
+    place: int
+    ring: str
+    loft_id: str
+    distance_m: Decimal
+    arrived_at: datetime
+    flight_seconds: int
+    speed_m_per_min: float
+
+
+class RaceDetails(RaceSummary):
+    finishers: list[FinisherOut]
+    pending: list[str]  # птахи, чий результат чекає на звірку годинника (A7)
