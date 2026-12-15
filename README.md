@@ -14,11 +14,28 @@ docker compose up --build
 - API та документація: http://localhost:8000/docs
 - Результати: `GET http://localhost:8000/races/{race_id}/results`
 
+Симулятор таймерів стартує разом із застосунком і проводить перегони кожні ~45 с.
+Після кожних він сам звіряє відповідь застосунку з еталоном:
+
+```bash
+docker compose logs -f simulator
+# перегони 1215175752-R02: 30 птахів записано
+#    кільце UA-26-0030→UA-26-1215175752-003 (forgotten)
+#    T-1215175752-L05: світло вимикалось о 2026-04-19T06:35:00Z, звірка о 2026-04-19T10:14:00Z
+#    T-1215175752-L06: мовчав, надіслав усе пакетом наприкінці
+# ✔ 1215175752-R02: відповідь збігається з еталоном (27 птахів)
+```
+
 ## Тести
 
 ```bash
-docker compose run --rm app pytest
+make test                                                     # усі тести в контейнері
+docker compose run --rm simulator python -m simulator --once --fast   # e2e: одні перегони, exit 1 при розбіжності
 ```
+
+- `tests/test_results.py` — ручні сценарії на кожен збій протоколу;
+- `tests/test_api.py` — HTTP + справжній Postgres: ідемпотентність, конфлікти, формат;
+- `tests/test_simulator.py` — 30 сезонів × 6 перегонів симулятора проти доменної логіки.
 
 ## Де що
 
@@ -40,6 +57,8 @@ docker compose run --rm app pytest
    ([ADR-0003](docs/adr/0003-clock-segments.md)).
 4. **Суперечка «хто мухлює з часом»** — звіт по таймерах
    ([ADR-0004](docs/adr/0004-clock-tampering.md)).
+5. **Симулятор знає правду** і після кожних перегонів перевіряє застосунок
+   ([ADR-0005](docs/adr/0005-simulator-with-ground-truth.md)).
 
 ## Чого бракує
 

@@ -9,6 +9,7 @@ RUN pip install -r requirements.txt
 
 COPY pyproject.toml .
 COPY app ./app
+COPY simulator ./simulator
 COPY tests ./tests
 
 EXPOSE 8000

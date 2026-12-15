@@ -30,5 +30,17 @@ services:
       timeout: 3s
       retries: 20
 
+  simulator:
+    build: .
+    command: ["python", "-m", "simulator"]
+    environment:
+      APP_URL: http://app:8000
+      SIM_RACE_SECONDS: "30"   # одні перегони «пролітають» за 30 с
+      SIM_PAUSE_SECONDS: "15"
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   pgdata:
