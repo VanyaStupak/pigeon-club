@@ -1,0 +1,36 @@
+app/main.py
+  s_0411d2739a5d14::t_fce771685b6d67 1,10,13,20-30,63,72-80,86-122
+  s_0411d2739a5d14::t_76e0ed04e0618c 123
+app/static/index.html
+  s_0411d2739a5d14::t_aa550bac836698 100-101
+  s_0411d2739a5d14::t_9543c455fe3c9f 38,86,97
+  s_0411d2739a5d14::t_676835dc6478ff 95-96
+  s_0411d2739a5d14::t_4d23ea9ff767ab 1-27,33-37,39-85,87-94,98-99,102-103,108,113-124
+  s_0411d2739a5d14::t_917043b1d567c2 28
+  s_0411d2739a5d14::t_149405ed585016 104-107,109-112
+  s_0411d2739a5d14::t_5e2033b55e2c1c 29-32
+tests/test_api.py
+  s_0411d2739a5d14::t_0c00fb9cd037ae 102-122
+docs/ai-log.md
+  s_0411d2739a5d14::t_aed37930a4d3d2 24
+README.md
+  s_0411d2739a5d14::t_23e08c34892f6c 14-15
+app/schemas.py
+  s_0411d2739a5d14::t_fce771685b6d67 133-153
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dbda785bba541be9788867845260476178de8898",
+  "prompts": {},
+  "sessions": {
+    "s_0411d2739a5d14": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "1c1b20b6-c088-44aa-8f8d-373c982e66af",
+        "model": "unknown"
+      },
+      "human_author": "Vanya <stupakvana2@gmail.com>"
+    }
+  }
+}
